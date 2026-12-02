@@ -18,9 +18,34 @@ CineScope pairs a React client with a lightweight Express backend. The browser o
 - Native movie details dialog with Escape, backdrop dismissal, focus restoration, and scroll locking.
 - Keyboard-visible focus, skip link, labeled controls, and reduced-motion support.
 
+## Demo
+
+[Watch the CineScope walkthrough on Google Drive](https://drive.google.com/file/d/1-CS51fYF0G-sJg89yHD2h3u0jLFpk_K7/view?usp=sharing)
+
 ## Screenshots
 
-No screenshot is included yet. The connected browser tool failed before establishing a session in the implementation environment. Visual layout and native dialog focus trapping still need a real-browser review. The React behavior tests use jsdom; they do not substitute for that review.
+Screenshots captured from the running application on December 1, 2026.
+
+**Desktop discovery**
+
+![CineScope desktop discovery page](docs/screenshots/desktop.png)
+
+**Genre and year filtering**
+
+![Comedy movies released in 2016, displayed in five columns](docs/screenshots/filtered-results.png)
+
+**Movie details**
+
+![Deadpool details with synopsis, genres, release date, and audience rating](docs/screenshots/movie-details.png)
+
+<details>
+<summary>Mobile layout and card hover</summary>
+
+![CineScope in a 375px mobile viewport](docs/screenshots/mobile.png)
+
+![Movie card hover showing the Explore film action](docs/screenshots/card-hover.png)
+
+</details>
 
 ## Technology Stack
 
@@ -179,6 +204,10 @@ The Express application factory is separate from its listener. Injecting the TMD
 
 ## Testing
 
+Latest verification: December 1, 2026. All 43 tests, type checking, lint, and production build passed after a clean offline install (`npm ci --offline --ignore-scripts`). Both development servers started successfully. This verifies cached dependency installation; a fresh online install on another machine remains a reviewer check.
+
+See [QA checklist](QA.md) for remaining browser checks.
+
 ```sh
 npm test
 npm run typecheck
@@ -204,8 +233,8 @@ Before submission, configure a real key and manually check:
 ## Trade-offs and Limitations
 
 - First page only; no pagination, search, streaming links, watchlists, or trailers.
-- No live API verification was possible without a real credential during implementation.
-- No real-browser visual/keyboard review or screenshot was possible because the browser tool could not initialize.
+- Live API smoke checks passed on December 1, 2026. TMDB returned two small rating-order inversions in descending results; the app preserves upstream ordering.
+- User-provided screenshots show desktop discovery, a mobile viewport, filtering, card hover, and the details dialog. Interactive keyboard and error-recovery checks remain pending; browser automation could not initialize.
 - Browser cancellation stops client requests; the server's already-started upstream fetch may continue until its bounded timeout.
 - No server cache, rate limiting, distributed tracing, or production hosting configuration. Add these before exposing a public service.
 - Dates use English/UTC formatting. Year bounds use the runtime's current year; future years are not supported.
